@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Natural Scene Classification dataset
+data/raw/
+data/processed/
+
+# Trained model weights
+models/*.pth
