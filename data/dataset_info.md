@@ -23,8 +23,22 @@ https://www.kaggle.com/datasets/puneet6060/intel-image-classification
 - Training images are stored in data/raw/seg_train.
 - Six scene categories are included.
 
+
 ## Preprocessing
-To be determined.
+- Images are organized into six scene categories.
+- Training and validation images are split using stratified sampling.
+- Random state: 42.
+- Validation ratio: 20%.
 
 ## Train / Validation / Test Split
-To be determined.
+
+| Split | Images |
+|---|---:|
+| Training | 11,227 |
+| Validation | 2,807 |
+| Testing | 3,000 |
+| Total | 17,034 |
+
+- Training and validation are created from seg_train.
+- Testing uses the separate seg_test dataset.
+- Split information is stored in data/dataset_splits.csv.
