@@ -20,9 +20,9 @@ https://www.kaggle.com/datasets/puneet6060/intel-image-classification
 | **Total** | **14034** |
 
 ## Dataset Organization
-- Training images are stored in data/raw/seg_train.
+- Training images: data/raw/seg_train
+- Testing images: data/raw/seg_test
 - Six scene categories are included.
-
 
 ## Preprocessing
 - Images are organized into six scene categories.
@@ -34,11 +34,38 @@ https://www.kaggle.com/datasets/puneet6060/intel-image-classification
 
 | Split | Images |
 |---|---:|
-| Training | 11,227 |
-| Validation | 2,807 |
-| Testing | 3,000 |
-| Total | 17,034 |
+| Training | 11227 |
+| Validation | 2807 |
+| Testing | 3000 |
+| **Total** | **17034** |
 
-- Training and validation are created from seg_train.
+- Training and validation images are created from seg_train.
 - Testing uses the separate seg_test dataset.
 - Split information is stored in data/dataset_splits.csv.
+
+## Dataset Visualization
+
+Two visualizations were created to explore the dataset:
+
+1. **Sample Images:** Displays one sample image from each of the six scene categories in a 2 × 3 grid.
+2. **Class Distribution:** A bar chart showing the number of images in each category.
+
+### Class Distribution Observations
+- Mountain has the highest number of images (2512).
+- Buildings has the lowest number of images (2191).
+- The six categories have relatively similar image counts.
+- No severe class imbalance was observed.
+
+### Visualization Files
+- results/dataset_samples.png
+- results/class_distribution.png
+
+## Tools and Libraries
+- Python
+- Matplotlib
+- Pillow
+- Pandas
+- Scikit-learn
+
+## CNN Experiments
+To be completed.
