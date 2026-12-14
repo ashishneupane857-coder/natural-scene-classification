@@ -106,3 +106,28 @@ A custom PyTorch Dataset class was implemented to load natural scene images and 
 
 The DataLoader was successfully tested.
 
+
+## Baseline CNN Architecture
+
+A custom Convolutional Neural Network (CNN) was implemented using PyTorch.
+
+### Architecture
+1. Convolutional Block 1: 3 input channels, 32 output channels, ReLU and Max Pooling.
+2. Convolutional Block 2: 32 input channels, 64 output channels, ReLU and Max Pooling.
+3. Convolutional Block 3: 64 input channels, 128 output channels, ReLU and Max Pooling.
+4. Flatten layer.
+5. Fully connected layer with 256 neurons and ReLU.
+6. Output layer with 6 neurons.
+
+### Model Configuration
+- Input image size: 224 × 224
+- Number of output classes: 6
+- Total parameters: 25,785,158
+- Framework: PyTorch
+
+### Architecture Verification
+- Test input shape: [4, 3, 224, 224]
+- Model output shape: [4, 6]
+- Model forward pass completed successfully.
+
+
