@@ -69,3 +69,40 @@ Two visualizations were created to explore the dataset:
 
 ## CNN Experiments
 To be completed.
+
+
+## PyTorch Dataset and DataLoader
+
+A custom PyTorch Dataset class was implemented to load natural scene images and their corresponding labels.
+
+### Image Preprocessing
+- Resize images to 224 × 224 pixels.
+- Convert images to RGB.
+- Convert images into PyTorch tensors.
+- Normalize using mean [0.485, 0.456, 0.406] and standard deviation [0.229, 0.224, 0.225].
+
+### Class Labels
+| Label | Category |
+|---:|---|
+| 0 | Buildings |
+| 1 | Forest |
+| 2 | Glacier |
+| 3 | Mountain |
+| 4 | Sea |
+| 5 | Street |
+
+### DataLoader Configuration
+- Batch size: 32
+- Training DataLoader: Shuffle enabled.
+- Validation DataLoader: Shuffle disabled.
+- Testing DataLoader: Shuffle disabled.
+
+### Verification
+- Training images: 11,227
+- Validation images: 2,807
+- Testing images: 3,000
+- Image batch shape: [32, 3, 224, 224]
+- Label batch shape: [32]
+
+The DataLoader was successfully tested.
+
