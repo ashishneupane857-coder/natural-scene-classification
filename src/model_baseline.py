@@ -25,14 +25,17 @@ class BaselineCNN(nn.Module):
             nn.Conv2d(64, 128, kernel_size=3, padding=1),
             nn.ReLU(),
             nn.MaxPool2d(kernel_size=2, stride=2),
+
+            # Adaptive Average Pooling
+nn.AdaptiveAvgPool2d((4, 4)),
         )
 
         # Classification layers
         self.classifier = nn.Sequential(
-            nn.Flatten(),
-            nn.Linear(128 * 28 * 28, 256),
-            nn.ReLU(),
-            nn.Linear(256, num_classes)
+           nn.Flatten(),
+nn.Linear(128 * 4 * 4, 256),
+nn.ReLU(),
+nn.Linear(256, num_classes)
         )
 
     def forward(self, x):
