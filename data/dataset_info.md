@@ -131,3 +131,68 @@ A custom Convolutional Neural Network (CNN) was implemented using PyTorch.
 - Model forward pass completed successfully.
 
 
+## Baseline CNN Training Results
+
+### Training Configuration
+- Optimizer: Adam
+- Loss function: CrossEntropyLoss
+- Learning rate: 0.001
+- Batch size: 32
+- Epochs: 5
+- Device: CPU
+
+### Training Results
+
+| Epoch | Training Accuracy | Validation Accuracy |
+|---|---:|---:|
+| 1 | 62.14% | 70.15% |
+| 2 | 75.16% | 77.88% |
+| 3 | 80.26% | 79.73% |
+| 4 | 82.83% | 83.08% |
+| 5 | 84.76% | 82.04% |
+
+### Best Result
+- Best validation accuracy: 83.08%.
+- Best epoch: 4.
+- Best model checkpoint: models/baseline_model.pth.
+- Training curves: results/training_curves.png.
+
+### Observations
+- Training accuracy increased throughout the five epochs.
+- Validation accuracy reached its highest value in epoch 4.
+- A small validation accuracy decrease occurred in epoch 5.
+- The best validation checkpoint was saved for later evaluation.
+
+
+## Batch Normalization Experiment
+
+### Configuration
+- Architecture: BatchNormCNN
+- Optimizer: Adam
+- Learning rate: 0.001
+- Batch size: 32
+- Epochs: 5
+- Random seed: 42
+- Device: CPU
+- Loss function: CrossEntropyLoss
+
+### Final Training Results
+- Training loss: 0.4501
+- Training accuracy: 83.63%
+- Validation loss: 0.4660
+- Validation accuracy: 83.93%
+- Best validation accuracy: 83.93%
+
+### Comparison with Baseline
+- Baseline validation accuracy: 83.08%
+- BatchNorm validation accuracy: 83.93%
+- Difference: +0.85 percentage points.
+
+### Output Files
+- models/batchnorm_model.pth
+- results/batchnorm_training_curves.png
+- results/batchnorm_history.csv
+
+
+
+
