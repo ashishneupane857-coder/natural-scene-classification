@@ -10,7 +10,7 @@ import torch.optim as optim
 import matplotlib.pyplot as plt
 
 from dataset import create_dataloaders
-from model_modified import BatchNormCNN
+from model_modified import DropoutCNN
 
 
 # Configuration
@@ -43,8 +43,8 @@ def train_model():
         batch_size=BATCH_SIZE
     )
 
-    # Initialize Batch Normalization model
-    model = BatchNormCNN(num_classes=6).to(DEVICE)
+    # Initialize Dropout model
+    model = DropoutCNN(num_classes=6).to(DEVICE)
 
     criterion = nn.CrossEntropyLoss()
 
@@ -62,11 +62,12 @@ def train_model():
 
     best_val_acc = 0.0
 
-    print("Batch Normalization CNN training started!")
+    print("Dropout CNN training started!")
     print("Device:", DEVICE)
     print("Epochs:", EPOCHS)
     print("Batch size:", BATCH_SIZE)
     print("Learning rate:", LEARNING_RATE)
+    print("Dropout probability: 0.5")
     print("Random seed:", RANDOM_SEED)
 
     for epoch in range(EPOCHS):
@@ -144,13 +145,13 @@ def train_model():
 
             torch.save(
                 model.state_dict(),
-                MODELS_DIR / "batchnorm_model.pth"
+                MODELS_DIR / "dropout_model.pth"
             )
 
-            print("Best BatchNorm checkpoint saved!")
+            print("Best Dropout checkpoint saved!")
 
     # Save training history
-    csv_path = RESULTS_DIR / "batchnorm_history.csv"
+    csv_path = RESULTS_DIR / "dropout_history.csv"
 
     with open(csv_path, "w", newline="") as file:
         writer = csv.writer(file)
@@ -177,28 +178,28 @@ def train_model():
 
     axes[0].plot(history["train_loss"], label="Training Loss")
     axes[0].plot(history["val_loss"], label="Validation Loss")
-    axes[0].set_title("BatchNorm Training and Validation Loss")
+    axes[0].set_title("Dropout Training and Validation Loss")
     axes[0].set_xlabel("Epoch")
     axes[0].set_ylabel("Loss")
     axes[0].legend()
 
     axes[1].plot(history["train_acc"], label="Training Accuracy")
     axes[1].plot(history["val_acc"], label="Validation Accuracy")
-    axes[1].set_title("BatchNorm Training and Validation Accuracy")
+    axes[1].set_title("Dropout Training and Validation Accuracy")
     axes[1].set_xlabel("Epoch")
     axes[1].set_ylabel("Accuracy")
     axes[1].legend()
 
     plt.tight_layout()
 
-    curve_path = RESULTS_DIR / "batchnorm_training_curves.png"
+    curve_path = RESULTS_DIR / "dropout_training_curves.png"
 
     plt.savefig(curve_path, dpi=150)
     plt.close(fig)
 
-    print("\nBatch Normalization training completed!")
+    print("\nDropout CNN training completed!")
     print(f"Best validation accuracy: {best_val_acc * 100:.2f}%")
-    print("Model saved to models/batchnorm_model.pth")
+    print("Model saved to models/dropout_model.pth")
     print("Training curves saved to:", curve_path)
     print("Training history saved to:", csv_path)
 

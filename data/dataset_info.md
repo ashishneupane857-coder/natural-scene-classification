@@ -164,10 +164,11 @@ A custom Convolutional Neural Network (CNN) was implemented using PyTorch.
 - The best validation checkpoint was saved for later evaluation.
 
 
-## Batch Normalization Experiment
+## Dropout CNN Experiment
 
 ### Configuration
-- Architecture: BatchNormCNN
+- Architecture: DropoutCNN
+- Dropout probability: 0.5
 - Optimizer: Adam
 - Learning rate: 0.001
 - Batch size: 32
@@ -176,22 +177,24 @@ A custom Convolutional Neural Network (CNN) was implemented using PyTorch.
 - Device: CPU
 - Loss function: CrossEntropyLoss
 
-### Final Training Results
-- Training loss: 0.4501
-- Training accuracy: 83.63%
-- Validation loss: 0.4660
-- Validation accuracy: 83.93%
-- Best validation accuracy: 83.93%
+### Training Results
 
-### Comparison with Baseline
-- Baseline validation accuracy: 83.08%
-- BatchNorm validation accuracy: 83.93%
-- Difference: +0.85 percentage points.
+| Epoch | Training Accuracy | Validation Accuracy |
+|---|---:|---:|
+| 1 | 58.43% | 68.36% |
+| 2 | 71.71% | 77.70% |
+| 3 | 77.33% | 79.55% |
+| 4 | 79.83% | 82.83% |
+| 5 | 80.90% | 81.76% |
+
+### Best Result
+- Best validation accuracy: 82.83%.
+- Best epoch: 4.
 
 ### Output Files
-- models/batchnorm_model.pth
-- results/batchnorm_training_curves.png
-- results/batchnorm_history.csv
+- models/dropout_model.pth
+- results/dropout_training_curves.png
+- results/dropout_history.csv
 
 
 
