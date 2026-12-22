@@ -228,3 +228,16 @@ data/processed/
 
 # Trained model weights
 models/*.pth
+
+# New prediction test images
+data/new_scene_images/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Model checkpoints
+models/*.pth
